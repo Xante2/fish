@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Премиум Фиш — Оптовые поставки рыбы с 1998 года | Екатеринбург</title>
+    <style>
+        :root {
+            --gold: #B8860B;
+            --gold-light: #D4A843;
+            --gold-dark: #8B6508;
+            --dark: #0a1118;
+            --dark-blue: #0d1b2a;
+            --navy: #0f1d2d;
+            --cream: #f8f4ed;
+            --white: #ffffff;
+            --text: #2c2c2c;
+            --text-light: #5a5a5a;
+            --text-muted: #7a7a7a;
+            --border: #d9cebb;
+            --border-light: #e8e0d5;
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.13);
+            --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.06);
+            --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', 'Palatino Linotype', serif;
+            background-color: var(--cream);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes subtleScale {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% center;
+            }
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== ШАПКА ===== */
+        .header {
+            background: var(--dark-blue);
+            padding: 0;
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+            animation: fadeIn 0.6s ease;
+        }
+
+        .header-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            height: 95px;
+        }
+
+        .logo-block {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: var(--transition);
+        }
+
+        .logo-block:hover {
+            transform: translateY(-1px);
+        }
+
+        .logo-emblem {
+            width: 58px;
+            height: 58px;
+            background: linear-gradient(135deg, #8B6508 0%, #B8860B 40%, #D4A843 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.25), 0 0 0 10px rgba(184, 134, 11, 0.08);
+            position: relative;
+        }
+
+        .logo-emblem::after {
+            content: 'PF';
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-family: 'Georgia', serif;
+        }
+
+        .logo-text h1 {
+            font-size: 23px;
+            color: #ffffff;
+            letter-spacing: 1.5px;
+            font-weight: normal;
+            font-family: 'Georgia', serif;
+            line-height: 1.2;
+        }
+
+        .logo-text .sub-logo {
+            font-size: 11px;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-family: 'Georgia', serif;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 38px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #bcc5cd;
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1.2px;
+            transition: color 0.3s, transform 0.3s;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold-light);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-phone {
+            color: var(--gold-light);
+            font-size: 18px;
+            letter-spacing: 0.8px;
+            font-family: 'Georgia', serif;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        .header-phone:hover {
+            color: #e0b850;
+        }
+
+        /* ===== ГЕРОЙ ===== */
+        .hero {
+            background: linear-gradient(160deg, #060e17 0%, #0d1b2a 30%, #0f1f30 60%, #0a141f 100%);
+            padding: 90px 35px 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 25% 40%, rgba(184, 134, 11, 0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 75% 60%, rgba(212, 168, 67, 0.04) 0%, transparent 55%),
+                radial-gradient(ellipse at 50% 80%, rgba(184, 134, 11, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            animation: shimmer 12s ease-in-out infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: 0 auto;
+            animation: fadeInUp 0.9s ease forwards;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(184, 134, 11, 0.12);
+            border: 1px solid rgba(184, 134, 11, 0.5);
+            color: var(--gold-light);
+            padding: 9px 28px;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            font-size: 11px;
+            margin-bottom: 28px;
+            font-family: 'Georgia', serif;
+        }
+
+        .hero h2 {
+            font-size: 46px;
+            color: #ffffff;
+            font-weight: normal;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+            font-family: 'Georgia', serif;
+            line-height: 1.25;
+        }
+
+        .hero h2 .gold-text {
+            color: var(--gold-light);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #a8b4bf;
+            max-width: 620px;
+            margin: 0 auto 38px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 17px 48px;
+            font-size: 15px;
+            text-decoration: none;
+            letter-spacing: 1.8px;
+            cursor: pointer;
+            border: none;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            font-weight: bold;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.6s ease;
+            transform: translate(-50%, -50%);
+        }
+
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #8B6508 0%, #B8860B 50%, #C9970F 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(184, 134, 11, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, #9B7508 0%, #C8960B 50%, #D9A70F 100%);
+            box-shadow: 0 8px 32px rgba(184, 134, 11, 0.45);
+            transform: translateY(-3px);
+            letter-spacing: 2.2px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid var(--gold);
+            margin-left: 16px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(184, 134, 11, 0.08);
+            border-color: var(--gold-light);
+            transform: translateY(-3px);
+            letter-spacing: 2.2px;
+            box-shadow: 0 4px 20px rgba(184, 134, 11, 0.15);
+        }
+
+        /* ===== СЕКЦИИ ===== */
+        .section {
+            padding: 85px 35px;
+        }
+
+        .section-alt {
+            background: var(--white);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .section-title h3 {
+            font-size: 34px;
+            color: var(--dark-blue);
+            font-weight: normal;
+            letter-spacing: 2px;
+            font-family: 'Georgia', serif;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h3::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 16px auto 0;
+            transition: width 0.5s ease;
+        }
+
+        .section-title:hover h3::after {
+            width: 90px;
+        }
+
+        .section-title .subtitle {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 10px;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        /* ===== КАРТОЧКИ ТОВАРОВ ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+            transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            position: relative;
+            border-radius: 2px;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+            border-color: var(--gold-light);
+        }
+
+        .product-card:hover .product-image-inner {
+            transform: scale(1.04);
+        }
+
+        .product-card:hover .product-overlay-hint {
+            opacity: 1;
+        }
+
+        .product-image {
+            height: 270px;
+            background: #f0ebe0;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-image-inner {
+            width: 100%;
+            height: 100%;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #f5f2ec;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .product-overlay-hint {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 27, 42, 0.85);
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--dark-blue);
+            color: var(--gold-light);
+            padding: 7px 18px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Georgia', serif;
+            z-index: 2;
+            border-radius: 1px;
+        }
+
+        .product-info {
+            padding: 30px 26px;
+        }
+
+        .product-info h4 {
+            font-size: 21px;
+            color: var(--dark-blue);
+            font-weight: normal;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            font-family: 'Georgia', serif;
+        }
+
+        .product-info .origin {
+            color: var(--gold-dark);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+        }
+
+        .product-info .description {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 16px;
+            line-height: 1.55;
+        }
+
+        .product-info .price {
+            font-size: 27px;
+            color: var(--dark-blue);
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .product-info .price span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: normal;
+        }
+
+        .btn-order {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            background: transparent;
+            color: var(--dark-blue);
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 13px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid var(--dark-blue);
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            border-radius: 2px;
+        }
+
+        .btn-order:hover {
+            background: var(--dark-blue);
+            color: #ffffff;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 18px rgba(13, 27, 42, 0.25);
+        }
+
+        /* ===== ПРЕИМУЩЕСТВА ===== */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 45px;
+            text-align: center;
+        }
+
+        .adv-item {
+            padding: 20px;
+            transition: transform 0.4s ease;
+        }
+
+        .adv-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .adv-icon-circle {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 18px;
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--gold-dark);
+            transition: all 0.4s ease;
+            background: var(--white);
+        }
+
+        .adv-item:hover .adv-icon-circle {
+            background: var(--dark-blue);
+            border-color: var(--dark-blue);
+            color: var(--gold-light);
+            box-shadow: 0 8px 28px rgba(13, 27, 42, 0.2);
+        }
+
+        .adv-item h4 {
+            font-size: 17px;
+            color: var(--dark-blue);
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+        }
+
+        .adv-item p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== О КОМПАНИИ ===== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .about-text h4 {
+            font-size: 28px;
+            color: var(--dark-blue);
+            font-weight: normal;
+            letter-spacing: 1.5px;
+            margin-bottom: 22px;
+            font-family: 'Georgia', serif;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .about-image-wrapper {
+            height: 400px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            box-shadow: var(--shadow);
+            transition: box-shadow 0.4s ease;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #e8e2d6;
+        }
+
+        .about-image-wrapper:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== ОТЗЫВЫ ===== */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            padding: 35px 30px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.4s ease;
+            position: relative;
+            border-radius: 2px;
+        }
+
+        .review-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+            border-color: var(--gold-light);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            font-size: 20px;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .review-text {
+            color: var(--text);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-style: italic;
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid var(--gold-light);
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: var(--dark-blue);
+            letter-spacing: 1px;
+            font-size: 15px;
+            font-family: 'Georgia', serif;
+        }
+
+        /* ===== ФУТЕР ===== */
+        .footer {
+            background: var(--dark-blue);
+            color: #b0b8c0;
+            padding: 55px 35px;
+            border-top: 3px solid var(--gold);
+            text-align: center;
+        }
+
+        .footer-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .footer-contacts {
+            display: flex;
+            justify-content: center;
+            gap: 55px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .footer-contacts .contact-item {
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .footer-contacts .contact-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .footer-contacts .label {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+            font-family: 'Georgia', serif;
+        }
+
+        .footer-contacts .value {
+            font-size: 17px;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 28px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #5a6a7a;
+        }
+
+        /* ===== МОДАЛЬНОЕ ОКНО ЗАКАЗА ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal {
+            background: #fff;
+            padding: 48px 42px;
+            max-width: 500px;
+            width: 92%;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+            position: relative;
+            border-radius: 3px;
+            animation: subtleScale 0.35s ease forwards;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 22px;
+            font-size: 26px;
+            cursor: pointer;
+            color: #999;
+            background: none;
+            border: none;
+            font-family: 'Georgia', serif;
+            transition: color 0.3s, transform 0.3s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: #333;
+            transform: rotate(90deg);
+        }
+
+        .modal h3 {
+            font-size: 25px;
+            color: var(--dark-blue);
+            margin-bottom: 8px;
+            font-weight: normal;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+
+        .modal p {
+            color: var(--text-light);
+            margin-bottom: 28px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 25px;
+            text-decoration: none;
+            font-size: 15px;
+            letter-spacing: 1.2px;
+            border-radius: 2px;
+            transition: all 0.35s ease;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+            cursor: pointer;
+            border: none;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-btn.telegram {
+            background: #0088cc;
+        }
+        .modal-btn.telegram:hover {
+            background: #0077b5;
+        }
+
+        .modal-btn.whatsapp {
+            background: #1f8c43;
+        }
+        .modal-btn.whatsapp:hover {
+            background: #1a7537;
+        }
+
+        .modal-btn.instagram {
+            background: linear-gradient(135deg, #515bd4, #8134af, #dd2a7b, #f58529);
+        }
+        .modal-btn.instagram:hover {
+            opacity: 0.9;
+        }
+
+        .modal-phone-note {
+            margin-top: 22px;
+            font-size: 13px;
+            color: #999;
+            letter-spacing: 0.5px;
+        }
+
+        .modal-phone-note strong {
+            color: var(--dark-blue);
+        }
+
+        /* ===== ОВЕРЛЕЙ ДЛЯ ПОДРОБНОГО ОПИСАНИЯ ТОВАРА ===== */
+        .product-detail-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .product-detail-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .product-detail-modal {
+            background: #fff;
+            width: 55%;
+            min-width: 600px;
+            max-width: 850px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            position: relative;
+            border-radius: 3px;
+            animation: subtleScale 0.4s ease forwards;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-detail-close {
+            position: absolute;
+            top: 18px;
+            right: 24px;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            background: #fff;
+            border: none;
+            font-family: 'Georgia', serif;
+            transition: all 0.3s;
+            line-height: 1;
+            z-index: 10;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-detail-close:hover {
+            color: #111;
+            background: #f5f5f5;
+            transform: rotate(90deg);
+        }
+
+        .product-detail-image {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: #f5f2ec;
+        }
+
+        .product-detail-body {
+            padding: 35px 40px 40px;
+        }
+
+        .product-detail-body h2 {
+            font-size: 30px;
+            color: var(--dark-blue);
+            font-weight: normal;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            font-family: 'Georgia', serif;
+        }
+
+        .product-detail-body .detail-origin {
+            color: var(--gold-dark);
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            font-family: 'Georgia', serif;
+        }
+
+        .product-detail-body .detail-description {
+            color: var(--text);
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .product-detail-specs {
+            background: #f9f6f0;
+            padding: 22px 25px;
+            margin-bottom: 22px;
+            border-left: 3px solid var(--gold);
+        }
+
+        .product-detail-specs h4 {
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            color: var(--dark-blue);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-family: 'Georgia', serif;
+        }
+
+        .product-detail-specs ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .product-detail-specs ul li {
+            padding: 7px 0;
+            border-bottom: 1px dotted var(--border);
+            font-size: 15px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .product-detail-specs ul li:last-child {
+            border-bottom: none;
+        }
+
+        .product-detail-specs ul li strong {
+            color: var(--dark-blue);
+            font-weight: normal;
+        }
+
+        .product-detail-body .detail-price {
+            font-size: 30px;
+            color: var(--dark-blue);
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .product-detail-body .detail-price span {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .btn-order-detail {
+            display: inline-block;
+            padding: 16px 50px;
+            text-align: center;
+            background: var(--dark-blue);
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 14px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            border-radius: 2px;
+        }
+
+        .btn-order-detail:hover {
+            background: var(--gold);
+            letter-spacing: 2px;
+            box-shadow: 0 6px 22px rgba(184, 134, 11, 0.35);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                height: auto;
+                padding: 14px 20px;
+                gap: 10px;
+            }
+            .nav-links {
+                gap: 16px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+            .hero {
+                padding: 55px 20px 65px;
+            }
+            .hero h2 {
+                font-size: 30px;
+                letter-spacing: 1px;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 14px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+            .about-image-wrapper {
+                height: 260px;
+            }
+            .footer-contacts {
+                gap: 25px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+            .section {
+                padding: 55px 20px;
+            }
+            .section-title h3 {
+                font-size: 27px;
+            }
+            .product-detail-modal {
+                width: 92%;
+                min-width: auto;
+                max-height: 90vh;
+            }
+            .product-detail-image {
+                height: 220px;
+            }
+            .product-detail-body {
+                padding: 25px 22px 30px;
+            }
+            .product-detail-body h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== ШАПКА ===== -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo-block">
+                <div class="logo-emblem"></div>
+                <div class="logo-text">
+                    <h1>ПРЕМИУМ ФИШ</h1>
+                    <span class="sub-logo">Оптовые поставки с 1998</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#advantages">Преимущества</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#about">О компании</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <div class="header-phone">+7 (343) 123-45-67</div>
+        </div>
+    </header>
+
+    <!-- ===== ГЕРОЙ ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Надёжный поставщик с 1998 года</div>
+            <h2>СВЕЖАЯ РЫБА <br><span class="gold-text">ОПТОМ И В РОЗНИЦУ</span></h2>
+            <p>Прямые поставки от проверенных рыболовецких хозяйств. Только отборное качество для ресторанов, магазинов и перерабатывающих производств Екатеринбурга и области.</p>
+            <a href="#catalog" class="btn btn-gold">Смотреть каталог</a>
+            <a href="#contacts" class="btn btn-outline">Связаться с нами</a>
+        </div>
+    </section>
+
+    <!-- ===== КАТАЛОГ ===== -->
+    <section class="section" id="catalog">
+        <div class="section-inner">
+            <div class="section-title animate-on-scroll">
+                <h3>НАШ АССОРТИМЕНТ</h3>
+                <p class="subtitle">Нажмите на карточку товара для подробного описания</p>
+            </div>
+            <div class="products-grid">
+
+                <!-- Карточка 1: Лосось Атлантический -->
+                <div class="product-card animate-on-scroll" onclick="openProductDetail('salmon')">
+                    <div class="product-image">
+                        <div class="product-image-inner" style="background-image: url('https://www.auchan.ru/f/c/insecure/w:520/fn:date230420211607_818100_1/plain/https://www.auchan.ru/files/original/22478424/');"></div>
+                        <div class="product-overlay-hint">Нажмите для подробностей</div>
+                        <span class="product-tag">Хит продаж</span>
+                    </div>
+                    <div class="product-info">
+                        <h4>Лосось Атлантический</h4>
+                        <p class="origin">Норвегия, Мурманск</p>
+                        <p class="description">Охлаждённый, вес 4–6 кг. Идеален для стейков и слабосолёной нарезки. Поставки каждые 3 дня.</p>
+                        <p class="price">от 1 850 ₽ <span>/ кг</span></p>
+                        <button class="btn-order" onclick="event.stopPropagation(); openOrderModal('Лосось Атлантический')">Заказать партию</button>
+                    </div>
+                </div>
+
+                <!-- Карточка 2: Тунец Желтопёрый -->
+                <div class="product-card animate-on-scroll" onclick="openProductDetail('tuna')">
+                    <div class="product-image">
+                        <div class="product-image-inner" style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Yellowfin-transp.png/960px-Yellowfin-transp.png');"></div>
+                        <div class="product-overlay-hint">Нажмите для подробностей</div>
+                        <span class="product-tag">Премиум</span>
+                    </div>
+                    <div class="product-info">
+                        <h4>Тунец Желтопёрый</h4>
+                        <p class="origin">Индийский океан</p>
+                        <p class="description">Глубокозамороженный, вес 20–40 кг. Для суши-баров и ресторанов высокой кухни.</p>
+                        <p class="price">от 2 950 ₽ <span>/ кг</span></p>
+                        <button class="btn-order" onclick="event.stopPropagation(); openOrderModal('Тунец Желтопёрый')">Заказать партию</button>
+                    </div>
+                </div>
+
+                <!-- Карточка 3: Дорадо Средиземноморская -->
+                <div class="product-card animate-on-scroll" onclick="openProductDetail('dorado')">
+                    <div class="product-image">
+                        <div class="product-image-inner" style="background-image: url('https://main-cdn.sbermegamarket.ru/big2/hlr-system/905/325/293/227/212/6/100048558597b1.png');"></div>
+                        <div class="product-overlay-hint">Нажмите для подробностей</div>
+                        <span class="product-tag">Оптом выгодно</span>
+                    </div>
+                    <div class="product-info">
+                        <h4>Дорадо Средиземноморская</h4>
+                        <p class="origin">Греция, Турция</p>
+                        <p class="description">Охлаждённая, вес 400–600 г. Фермерская, экологически чистая. От 50 кг — специальная цена.</p>
+                        <p class="price">от 890 ₽ <span>/ кг</span></p>
+                        <button class="btn-order" onclick="event.stopPropagation(); openOrderModal('Дорадо Средиземноморская')">Заказать партию</button>
+                    </div>
+                </div>
+
+                <!-- Карточка 4: Сёмга Дикая Камчатская -->
+                <div class="product-card animate-on-scroll" onclick="openProductDetail('sockeye')">
+                    <div class="product-image">
+                        <div class="product-image-inner" style="background-image: url('https://avatars.mds.yandex.net/i?id=9fc2972bf6a64b42210f6344179c8488_l-4881086-images-thumbs&n=13');"></div>
+                        <div class="product-overlay-hint">Нажмите для подробностей</div>
+                        <span class="product-tag">Сезонное</span>
+                    </div>
+                    <div class="product-info">
+                        <h4>Сёмга Дикая Камчатская</h4>
+                        <p class="origin">Камчатка, Дальний Восток</p>
+                        <p class="description">Шоковая заморозка на судне. Насыщенный вкус, высокое содержание Омега-3 жирных кислот.</p>
+                        <p class="price">от 2 100 ₽ <span>/ кг</span></p>
+                        <button class="btn-order" onclick="event.stopPropagation(); openOrderModal('Сёмга Дикая Камчатская')">Заказать партию</button>
+                    </div>
+                </div>
+
+                <!-- Карточка 5: Сибас Чилийский -->
+                <div class="product-card animate-on-scroll" onclick="openProductDetail('seabass')">
+                    <div class="product-image">
+                        <div class="product-image-inner" style="background-image: url('https://cdn.metro-cc.ru/ru/ru_pim_97033001001_01.png');"></div>
+                        <div class="product-overlay-hint">Нажмите для подробностей</div>
+                        <span class="product-tag">Эксклюзив</span>
+                    </div>
+                    <div class="product-info">
+                        <h4>Сибас Чилийский</h4>
+                        <p class="origin">Чили, Патагония</p>
+                        <p class="description">Охлаждённый, дикий вылов. Плотное белое мясо, минимальное количество костей.</p>
+                        <p class="price">от 1 650 ₽ <span>/ кг</span></p>
+                        <button class="btn-order" onclick="event.stopPropagation(); openOrderModal('Сибас Чилийский')">Заказать партию</button>
+                    </div>
+                </div>
+
+                <!-- Карточка 6: Треска Северная -->
+                <div class="product-card animate-on-scroll" onclick="openProductDetail('cod')">
+                    <div class="product-image">
+                        <div class="product-image-inner" style="background-image: url('https://img01.rl0.ru/afisha/720x-/daily.afisha.ru/uploads/images/c/34/c34a8c8678b94b86bb82c587e41d86ba.jpg');"></div>
+                        <div class="product-overlay-hint">Нажмите для подробностей</div>
+                        <span class="product-tag">Для переработки</span>
+                    </div>
+                    <div class="product-info">
+                        <h4>Треска Северная</h4>
+                        <p class="origin">Баренцево море</p>
+                        <p class="description">Потрошёная, без головы, блочная заморозка. Идеальна для производства полуфабрикатов.</p>
+                        <p class="price">от 720 ₽ <span>/ кг</span></p>
+                        <button class="btn-order" onclick="event.stopPropagation(); openOrderModal('Треска Северная')">Заказать партию</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ПРЕИМУЩЕСТВА ===== -->
+    <section class="section section-alt" id="advantages">
+        <div class="section-inner">
+            <div class="section-title animate-on-scroll">
+                <h3>ПОЧЕМУ ВЫБИРАЮТ НАС</h3>
+                <p class="subtitle">Работаем с 1998 года — репутация, проверенная десятилетиями</p>
+            </div>
+            <div class="advantages-grid">
+                <div class="adv-item animate-on-scroll">
+                    <div class="adv-icon-circle">&#9733;</div>
+                    <h4>Прямые поставки</h4>
+                    <p>Без посредников — работаем напрямую с рыболовецкими хозяйствами России, Норвегии и Чили.</p>
+                </div>
+                <div class="adv-item animate-on-scroll">
+                    <div class="adv-icon-circle">&#10052;</div>
+                    <h4>Свой холодный склад</h4>
+                    <p>Камеры шоковой заморозки и охлаждения в Екатеринбурге. Температура до минус 35 градусов.</p>
+                </div>
+                <div class="adv-item animate-on-scroll">
+                    <div class="adv-icon-circle">&#9998;</div>
+                    <h4>Все документы</h4>
+                    <p>Ветеринарные сертификаты, декларации соответствия. Полный пакет для вашего бизнеса.</p>
+                </div>
+                <div class="adv-item animate-on-scroll">
+                    <div class="adv-icon-circle">&#9972;</div>
+                    <h4>Доставка по РФ</h4>
+                    <p>Собственный автопарк рефрижераторов. Доставляем по Екатеринбургу и в любую точку страны.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ОТЗЫВЫ ===== -->
+    <section class="section" id="reviews">
+        <div class="section-inner">
+            <div class="section-title animate-on-scroll">
+                <h3>ОТЗЫВЫ НАШИХ КЛИЕНТОВ</h3>
+                <p class="subtitle">Нам доверяют — и вот что говорят наши постоянные покупатели</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card animate-on-scroll">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">«Сотрудничаем с Премиум Фиш уже более пяти лет. Лосось всегда свежайший, доставка точно в срок. Для нашего ресторана это принципиально важно — гости чувствуют качество. Отдельная благодарность менеджеру Алексею за оперативность.»</div>
+                    <div class="review-author">Евгений С.</div>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">«Заказываем рыбу для сети супермаркетов уже третий год. Ни разу не было нареканий по качеству. Документация всегда в порядке, ветеринарные справки приходят вместе с товаром. Серьёзный подход, чувствуется опыт.»</div>
+                    <div class="review-author">Сергей К.</div>
+                </div>
+                <div class="review-card animate-on-scroll">
+                    <div class="review-stars">★★★★★</div>
+                    <div class="review-text">«Наше производство полуфабрикатов полностью зависит от стабильности поставок. С Премиум Фиш мы забыли, что такое перебои. Треска и минтай всегда отличного качества, фасовка аккуратная, цены честные. Рекомендую коллегам.»</div>
+                    <div class="review-author">Андрей З.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== О КОМПАНИИ ===== -->
+    <section class="section section-alt" id="about">
+        <div class="section-inner">
+            <div class="about-grid">
+                <div class="about-text animate-on-scroll">
+                    <h4>О КОМПАНИИ «ПРЕМИУМ ФИШ»</h4>
+                    <p>Мы начали свою деятельность в 1998 году с небольшого рыбного цеха. Сегодня «Премиум Фиш» — это один из ведущих поставщиков свежей и замороженной рыбы в Екатеринбурге и Уральском регионе.</p>
+                    <p>Наши клиенты — это рестораны премиум-класса, крупные розничные сети, рыбоперерабатывающие заводы и государственные учреждения. Мы дорожим каждым партнёром и гарантируем стабильное качество каждой поставки.</p>
+                    <p><strong>Наша миссия</strong> — обеспечивать рынок качественной рыбой по честным ценам, без компромиссов по свежести и надёжности.</p>
+                </div>
+                <div class="about-image-wrapper animate-on-scroll" style="background-image: url('https://img01.rl0.ru/afisha/720x-/daily.afisha.ru/uploads/images/c/34/c34a8c8678b94b86bb82c587e41d86ba.jpg'); background-size: cover;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer class="footer" id="contacts">
+        <div class="footer-inner">
+            <div class="footer-contacts">
+                <div class="contact-item">
+                    <div class="label">Телефон</div>
+                    <div class="value">+7 (343) 123-45-67</div>
+                </div>
+                <div class="contact-item">
+                    <div class="label">Электронная почта</div>
+                    <div class="value">opt@premiumfish-ekb.ru</div>
+                </div>
+                <div class="contact-item">
+                    <div class="label">Адрес склада</div>
+                    <div class="value">г. Екатеринбург, ул. Рыбная, д. 15</div>
+                </div>
+                <div class="contact-item">
+                    <div class="label">Режим работы</div>
+                    <div class="value">Пн – Сб: 06:00 – 20:00</div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 1998–2026 ООО «Премиум Фиш». Все права защищены. ИНН 6600000000 | ОГРН 1026600000000</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО ЗАКАЗА ===== -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeOrderModal()">&times;</button>
+            <h3 id="modalProductName">Оформление заказа</h3>
+            <p>Выберите удобный способ связи для обсуждения деталей заказа и условий оплаты:</p>
+            <div class="modal-buttons">
+                <a href="https://t.me/your_telegram_username" target="_blank" class="modal-btn telegram">Telegram</a>
+                <a href="https://wa.me/73431234567?text=Здравствуйте!%20Хочу%20заказать%20рыбу%20оптом" target="_blank" class="modal-btn whatsapp">WhatsApp</a>
+                <a href="https://instagram.com/your_instagram_profile" target="_blank" class="modal-btn instagram">Instagram</a>
+            </div>
+            <p class="modal-phone-note">Или позвоните нам лично: <strong>+7 (343) 123-45-67</strong></p>
+        </div>
+    </div>
+
+    <!-- ===== ОВЕРЛЕЙ ДЛЯ ПОДРОБНОГО ОПИСАНИЯ ТОВАРА ===== -->
+    <div class="product-detail-overlay" id="productDetailOverlay">
+        <div class="product-detail-modal" id="productDetailModal">
+            <button class="product-detail-close" onclick="closeProductDetail()">&times;</button>
+            <div class="product-detail-image" id="detailImage"></div>
+            <div class="product-detail-body">
+                <h2 id="detailTitle"></h2>
+                <p class="detail-origin" id="detailOrigin"></p>
+                <p class="detail-description" id="detailDescription"></p>
+                <div class="product-detail-specs">
+                    <h4>Характеристики</h4>
+                    <ul id="detailSpecs"></ul>
+                </div>
+                <p class="detail-price" id="detailPrice"></p>
+                <button class="btn-order-detail" id="detailOrderBtn" onclick="">Заказать партию</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== ДАННЫЕ О ТОВАРАХ (ВАШИ ССЫЛКИ НА ФОТО) =====
+        const productData = {
+            salmon: {
+                name: 'Лосось Атлантический',
+                origin: 'Норвегия, Мурманск',
+                image: 'https://www.auchan.ru/f/c/insecure/w:520/fn:date230420211607_818100_1/plain/https://www.auchan.ru/files/original/22478424/',
+                description: 'Атлантический лосось (сёмга) — одна из самых востребованных позиций в нашем ассортименте. Рыба поставляется в охлаждённом виде, вес каждой тушки составляет от 4 до 6 килограмм. Мясо насыщенного оранжево-розового цвета с характерными жировыми прослойками, что делает его идеальным для приготовления стейков, слабосолёной нарезки и горячих блюд. Мы получаем лосося напрямую от норвежских и мурманских хозяйств, минуя посредников. Поставки осуществляются каждые три дня, что гарантирует максимальную свежесть продукта. При заказе от 100 кг предоставляется дополнительная скидка. Вся продукция сопровождается ветеринарными сертификатами и декларациями соответствия Таможенного союза.',
+                specs: [
+                    { label: 'Вид', value: 'Лосось атлантический (Salmo salar)' },
+                    { label: 'Состояние', value: 'Охлаждённый' },
+                    { label: 'Вес тушки', value: '4–6 кг' },
+                    { label: 'Регион вылова', value: 'Северная Атлантика, Баренцево море' },
+                    { label: 'Упаковка', value: 'Пенопластовые боксы по 25 кг' },
+                    { label: 'Минимальный заказ', value: '50 кг' },
+                    { label: 'Срок хранения', value: '14 суток при t° 0…+2°C' },
+                ],
+                price: 'от 1 850 ₽ / кг',
+                orderName: 'Лосось Атлантический'
+            },
+            tuna: {
+                name: 'Тунец Желтопёрый',
+                origin: 'Индийский океан',
+                image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Yellowfin-transp.png/960px-Yellowfin-transp.png',
+                description: 'Желтопёрый тунец — премиальная позиция для ресторанов высокой кухни и суши-баров. Рыба подвергается глубокой шоковой заморозке непосредственно на судне сразу после вылова, что позволяет сохранить все вкусовые качества и текстуру мяса. Вес целой тушки варьируется от 20 до 40 килограмм. Мясо тунца плотное, с характерным насыщенным вкусом, идеально подходит для сашими, татаки и гриль-меню.',
+                specs: [
+                    { label: 'Вид', value: 'Тунец желтопёрый (Thunnus albacares)' },
+                    { label: 'Состояние', value: 'Глубокозамороженный (-35°C)' },
+                    { label: 'Вес тушки', value: '20–40 кг' },
+                    { label: 'Регион вылова', value: 'Индийский океан' },
+                    { label: 'Упаковка', value: 'Индивидуальная вакуумная' },
+                    { label: 'Минимальный заказ', value: '1 туша (от 20 кг)' },
+                    { label: 'Срок хранения', value: '12 месяцев при t° -18°C и ниже' },
+                ],
+                price: 'от 2 950 ₽ / кг',
+                orderName: 'Тунец Желтопёрый'
+            },
+            dorado: {
+                name: 'Дорадо Средиземноморская',
+                origin: 'Греция, Турция',
+                image: 'https://main-cdn.sbermegamarket.ru/big2/hlr-system/905/325/293/227/212/6/100048558597b1.png',
+                description: 'Средиземноморская дорадо — фермерская рыба, выращенная в экологически чистых условиях у побережья Греции и Турции. Отличается нежным белым мясом с тонким сладковатым привкусом и минимальным количеством костей. Вес каждой рыбы составляет 400–600 грамм — идеальный порционный размер для ресторанной подачи. Дорадо поставляется в охлаждённом виде, что сохраняет её природную текстуру.',
+                specs: [
+                    { label: 'Вид', value: 'Дорадо (Sparus aurata)' },
+                    { label: 'Состояние', value: 'Охлаждённая' },
+                    { label: 'Вес тушки', value: '400–600 г' },
+                    { label: 'Регион', value: 'Средиземное море (Греция, Турция)' },
+                    { label: 'Упаковка', value: 'Пенопластовые боксы по 20 кг' },
+                    { label: 'Минимальный заказ', value: '30 кг' },
+                    { label: 'Срок хранения', value: '10 суток при t° 0…+2°C' },
+                ],
+                price: 'от 890 ₽ / кг',
+                orderName: 'Дорадо Средиземноморская'
+            },
+            sockeye: {
+                name: 'Сёмга Дикая Камчатская',
+                origin: 'Камчатка, Дальний Восток',
+                image: 'https://avatars.mds.yandex.net/i?id=9fc2972bf6a64b42210f6344179c8488_l-4881086-images-thumbs&n=13',
+                description: 'Дикая камчатская сёмга (нерка) — это рыба, выловленная в чистых водах Тихого океана у берегов Камчатки. В отличие от фермерского лосося, дикая сёмга обладает более насыщенным вкусом и плотной текстурой мяса. Шоковая заморозка производится непосредственно на рыболовецком судне в течение нескольких часов после вылова, что позволяет полностью сохранить питательные свойства.',
+                specs: [
+                    { label: 'Вид', value: 'Нерка (Oncorhynchus nerka)' },
+                    { label: 'Состояние', value: 'Шоковая заморозка на судне' },
+                    { label: 'Вес тушки', value: '2–3,5 кг' },
+                    { label: 'Регион вылова', value: 'Камчатка, Дальневосточный бассейн' },
+                    { label: 'Упаковка', value: 'Гофрокороба по 20 кг' },
+                    { label: 'Минимальный заказ', value: '40 кг' },
+                    { label: 'Срок хранения', value: '12 месяцев при t° -18°C и ниже' },
+                ],
+                price: 'от 2 100 ₽ / кг',
+                orderName: 'Сёмга Дикая Камчатская'
+            },
+            seabass: {
+                name: 'Сибас Чилийский',
+                origin: 'Чили, Патагония',
+                image: 'https://cdn.metro-cc.ru/ru/ru_pim_97033001001_01.png',
+                description: 'Чилийский сибас (патагонский клыкач) — рыба класса премиум, вылавливаемая в холодных водах южной Патагонии. Дикий вылов гарантирует исключительное качество мяса: оно плотное, белоснежное, с минимальным количеством костей и высоким содержанием полезных жиров. Поставляется в охлаждённом виде.',
+                specs: [
+                    { label: 'Вид', value: 'Сибас чилийский (Dicentrarchus labrax)' },
+                    { label: 'Состояние', value: 'Охлаждённый' },
+                    { label: 'Вес тушки', value: '1,5–3 кг' },
+                    { label: 'Регион вылова', value: 'Патагония, Чили' },
+                    { label: 'Упаковка', value: 'Пенопластовые боксы по 20 кг' },
+                    { label: 'Минимальный заказ', value: '30 кг' },
+                    { label: 'Срок хранения', value: '12 суток при t° 0…+2°C' },
+                ],
+                price: 'от 1 650 ₽ / кг',
+                orderName: 'Сибас Чилийский'
+            },
+            cod: {
+                name: 'Треска Северная',
+                origin: 'Баренцево море',
+                image: 'https://img01.rl0.ru/afisha/720x-/daily.afisha.ru/uploads/images/c/34/c34a8c8678b94b86bb82c587e41d86ba.jpg',
+                description: 'Северная треска — базовая позиция для рыбоперерабатывающих производств и крупных пищевых комбинатов. Поставляется в потрошёном виде, без головы, в блочной заморозке. Плотное белое мясо трески отлично подходит для производства филе, рыбных палочек, котлет и других полуфабрикатов.',
+                specs: [
+                    { label: 'Вид', value: 'Треска атлантическая (Gadus morhua)' },
+                    { label: 'Состояние', value: 'Потрошёная, без головы, блочная заморозка' },
+                    { label: 'Вес блока', value: '13,6 кг (30 фунтов)' },
+                    { label: 'Регион вылова', value: 'Баренцево море, Северная Атлантика' },
+                    { label: 'Упаковка', value: 'Паллеты по 1 тонне' },
+                    { label: 'Минимальный заказ', value: '100 кг' },
+                    { label: 'Срок хранения', value: '18 месяцев при t° -18°C и ниже' },
+                ],
+                price: 'от 720 ₽ / кг',
+                orderName: 'Треска Северная'
+            }
+        };
+
+        // ===== ПОДРОБНОЕ ОКНО ТОВАРА =====
+        let currentOrderProduct = '';
+
+        function openProductDetail(productKey) {
+            const data = productData[productKey];
+            if (!data) return;
+
+            currentOrderProduct = data.orderName;
+
+            const detailImgDiv = document.getElementById('detailImage');
+            detailImgDiv.style.backgroundImage = 'url(\'' + data.image + '\')';
+
+            document.getElementById('detailTitle').textContent = data.name;
+            document.getElementById('detailOrigin').textContent = data.origin;
+            document.getElementById('detailDescription').textContent = data.description;
+            document.getElementById('detailPrice').innerHTML = data.price;
+
+            const specsList = document.getElementById('detailSpecs');
+            specsList.innerHTML = '';
+            data.specs.forEach(spec => {
+                const li = document.createElement('li');
+                li.innerHTML = '<span>' + spec.label + '</span> <strong>' + spec.value + '</strong>';
+                specsList.appendChild(li);
+            });
+
+            document.getElementById('detailOrderBtn').onclick = function() {
+                closeProductDetail();
+                setTimeout(function() {
+                    openOrderModal(currentOrderProduct);
+                }, 350);
+            };
+
+            document.getElementById('productDetailOverlay').classList.add('active');
+            document.body.classList.add('no-scroll');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('productDetailModal').scrollTop = 0;
+        }
+
+        function closeProductDetail() {
+            document.getElementById('productDetailOverlay').classList.remove('active');
+            document.body.classList.remove('no-scroll');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('productDetailOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeProductDetail();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (document.getElementById('productDetailOverlay').classList.contains('active')) {
+                    closeProductDetail();
+                } else if (document.getElementById('orderModal').classList.contains('active')) {
+                    closeOrderModal();
+                }
+            }
+        });
+
+        // ===== АНИМАЦИИ ПРИ ПРОКРУТКЕ =====
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            const windowHeight = window.innerHeight;
+            const triggerOffset = 100;
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < windowHeight - triggerOffset && rect.bottom > 0 && !el.classList.contains(
+                        'visible')) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        window.addEventListener('load', () => {
+            handleScrollAnimations();
+            setTimeout(handleScrollAnimations, 200);
+        });
+        window.addEventListener('scroll', handleScrollAnimations);
+        window.addEventListener('resize', handleScrollAnimations);
+
+        // ===== МОДАЛЬНОЕ ОКНО ЗАКАЗА =====
+        function openOrderModal(productName) {
+            document.getElementById('modalProductName').textContent = 'Заказ: ' + productName;
+            document.getElementById('orderModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            if (!document.getElementById('productDetailOverlay').classList.contains('active')) {
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.getElementById('orderModal').addEventListener('click', function(e) {
+            if (e.target === this) closeOrderModal();
+        });
+
+        // ===== ПЛАВНЫЙ СКРОЛЛ =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const headerHeight = document.querySelector('.header').offsetHeight;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset -
+                        headerHeight - 15;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
